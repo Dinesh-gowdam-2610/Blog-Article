@@ -1,20 +1,5 @@
 [
   {
-    "date": "2026-08-07",
-    "title": "RAG Explained Simply: How Retrieval-Augmented Generation Works Under the Hood",
-    "service": "RAG",
-    "url": "https://dev.to/dineshgowtham/rag-explained-simply-how-retrieval-augmented-generation-works-under-the-hood-1no",
-    "tags": [
-      "rag",
-      "aws",
-      "nodejs",
-      "aiethics"
-    ],
-    "hook": "Retrieval-Augmented Generation (RAG) is revolutionizing how AI models answer questions, but what actually happens when you ask a RAG model a question? We'll dive into the real workflow, step by step, and explore how RAG integrates with AWS services.",
-    "angle": "By harnessing the power of retrieval-augmented generation, developers can build AI models that not only provide more accurate answers but also offer transparency into their decision-making process, a crucial aspect of AI ethics.",
-    "gotchaToReveal": "The common pitfall of not properly fine-tuning the RAG model for specific domains or tasks, leading to suboptimal performance."
-  },
-  {
     "date": "2026-08-10",
     "title": "AIPairProgramming Explained Simply: How AI Assistants Actually Understand Your Code",
     "service": "AIPairProgramming",
@@ -1348,5 +1333,20 @@
     "hook": "Developers often lose the context of a conversation with an LLM as soon as a request finishes, forcing them to re‑send the whole history each time. By persisting prompt logs in DynamoDB you can give Claude a running memory without blowing up latency. This post shows exactly how to wire a GitHub webhook, Lambda, and DynamoDB together so your AI code assistant remembers what it suggested before.",
     "angle": "Most teams treat DynamoDB as a simple key‑value cache, overlooking its durability and streaming features that let you build stateful LLM workflows with zero extra infrastructure.",
     "gotchaToReveal": "DynamoDB’s default eventual consistency means a write may not be visible to the very next read; using a strongly consistent read or a read‑after‑write pattern is essential to avoid missing the freshly generated suggestion."
+  },
+  {
+    "date": "2026-11-30",
+    "title": "How to Build a Multi‑Agent Collaboration Workflow with Bedrock Agents and OpenSearch, Explained Simply",
+    "service": "Bedrock",
+    "url": "https://dev.to/dineshgowtham/how-to-build-a-multi-agent-collaboration-workflow-with-bedrock-agents-and-opensearch-explained-pnk",
+    "tags": [
+      "bedrock",
+      "opensearch",
+      "lambda",
+      "aicollaboration"
+    ],
+    "hook": "You’ve seen single‑LLM assistants, but real‑world coding helpers need teams of specialized agents that talk to each other. Bedrock’s new multi‑agent orchestration lets you stitch together a code‑writer, a reviewer, and a knowledge‑base searcher—all in one flow. In this guide you’ll see how to wire those agents together with a Lambda orchestrator and an OpenSearch knowledge base.",
+    "angle": "Most engineers assume one LLM can do everything, yet true AI productivity comes from coordinated agents that play to their strengths.",
+    "gotchaToReveal": "If the OpenSearch domain policy doesn’t explicitly allow the Bedrock service principal, the search step fails with AccessDeniedException – a silent failure that looks like the agent simply didn’t find anything."
   }
 ]
