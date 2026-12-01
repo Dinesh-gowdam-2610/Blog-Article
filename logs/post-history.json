@@ -1,21 +1,6 @@
 [
   {
     "date": "2026-08-10",
-    "title": "AIPairProgramming Explained Simply: How AI Assistants Actually Understand Your Code",
-    "service": "AIPairProgramming",
-    "url": "https://dev.to/dineshgowtham/aipairprogramming-explained-simply-how-ai-assistants-actually-understand-your-code-24h2",
-    "tags": [
-      "aipairprogramming",
-      "cursorai",
-      "typescript",
-      "nodejs"
-    ],
-    "hook": "AI pair programming is shifting from autocomplete to full task delegation, but how do these assistants actually work? What are the benefits and gotchas of relying on AI to write your code?",
-    "angle": "AI pair programming assistants like Cursor and Claude Code are changing the way we develop software, but it's crucial to understand their strengths and weaknesses to use them effectively.",
-    "gotchaToReveal": "AI-written code can ignore existing patterns and conventions, leading to code drift and maintenance issues"
-  },
-  {
-    "date": "2026-08-10",
     "title": "Practical Prompt Engineering for Real-World Coding Tasks: 5 Techniques That Actually Improve LLM Outputs",
     "service": "AIDevTools",
     "url": "https://dev.to/dineshgowtham/practical-prompt-engineering-for-real-world-coding-tasks-5-techniques-that-actually-improve-llm-3j9j",
@@ -1348,5 +1333,20 @@
     "hook": "You’ve seen single‑LLM assistants, but real‑world coding helpers need teams of specialized agents that talk to each other. Bedrock’s new multi‑agent orchestration lets you stitch together a code‑writer, a reviewer, and a knowledge‑base searcher—all in one flow. In this guide you’ll see how to wire those agents together with a Lambda orchestrator and an OpenSearch knowledge base.",
     "angle": "Most engineers assume one LLM can do everything, yet true AI productivity comes from coordinated agents that play to their strengths.",
     "gotchaToReveal": "If the OpenSearch domain policy doesn’t explicitly allow the Bedrock service principal, the search step fails with AccessDeniedException – a silent failure that looks like the agent simply didn’t find anything."
+  },
+  {
+    "date": "2026-12-02",
+    "title": "CloudWatch Application Signals Explained: How to Capture OpenTelemetry Traces from Your Claude Agent in Node.js",
+    "service": "CloudWatch",
+    "url": "https://dev.to/dineshgowtham/cloudwatch-application-signals-explained-how-to-capture-opentelemetry-traces-from-your-claude-50bp",
+    "tags": [
+      "cloudwatch",
+      "applicationsignals",
+      "nodejs",
+      "opentelemetry"
+    ],
+    "hook": "AI agents generate a flood of internal events that most engineers can’t see without third‑party APM tools. With CloudWatch Application Signals now GA, you can pull those traces straight into the AWS console—no Datadog required. This post shows exactly how to wire OpenTelemetry in a Node.js Claude‑powered Lambda and turn raw spans into actionable metrics.",
+    "angle": "Most teams assume native CloudWatch can’t match Datadog’s depth, but Application Signals closes the gap for AI‑agent observability out‑of‑the‑box.",
+    "gotchaToReveal": "If you don’t set the OTLP exporter’s service.name to match the CloudWatch Application Signals namespace, the traces appear in “Unidentified” and never surface in the console dashboards"
   }
 ]
