@@ -1,21 +1,6 @@
 [
   {
     "date": "2026-08-13",
-    "title": "AI Workflows Explained Simply: How to Combine Multiple AI Tools into Repeatable Daily Workflows",
-    "service": "AIWorkflows",
-    "url": "https://dev.to/dineshgowtham/ai-workflows-explained-simply-how-to-combine-multiple-ai-tools-into-repeatable-daily-workflows-17lm",
-    "tags": [
-      "aiworkflows",
-      "lambda",
-      "nodejs",
-      "typescript"
-    ],
-    "hook": "As AI becomes ubiquitous in software development, the next challenge is creating efficient workflows that leverage multiple AI tools. But what does a well-designed AI workflow look like? How do you avoid the pitfalls of constant prompting and error compounding? Let's explore the concept of AI workflows and the tools that make them possible.",
-    "angle": "The key to unlocking the full potential of AI in software development lies not in the AI models themselves but in how we design and integrate AI workflows. By standardizing these workflows, teams can ensure consistent quality and reduce the burden of manual prompting.",
-    "gotchaToReveal": "The hidden cost of not checking intermediate outputs in AI workflows, leading to compounded errors and decreased productivity."
-  },
-  {
-    "date": "2026-08-13",
     "title": "MCP Explained Simply: How Model Context Protocol Actually Works Under the Hood",
     "service": "MCP",
     "url": "https://dev.to/dineshgowtham/mcp-explained-simply-how-model-context-protocol-actually-works-under-the-hood-oja",
@@ -1348,5 +1333,20 @@
     "hook": "Every millisecond counts when an AI coding assistant answers a developer’s question. Yet most teams still retrieve each secret one‑by‑one, unknowingly adding half‑a‑second of latency before the Lambda even starts handling Claude’s request. This post shows how to slurp multiple secrets in a single batch call and make your AI service feel instantaneous.",
     "angle": "Fetching secrets individually is a hidden performance trap—batching them changes the latency story dramatically for AI‑driven Lambdas.",
     "gotchaToReveal": "Secrets Manager enforces a default quota of 10 GetSecretValue calls per second per account; batch‑style parallel calls can hit ThrottlingException unless you add a retry/back‑off or respect the limit."
+  },
+  {
+    "date": "2026-12-04",
+    "title": "ABAC with IAM Tags for Secure Claude AI Agent Access, Explained Simply",
+    "service": "IAM",
+    "url": "https://dev.to/dineshgowtham/abac-with-iam-tags-for-secure-claude-ai-agent-access-explained-simply-pnf",
+    "tags": [
+      "iam",
+      "abac",
+      "lambda",
+      "typescript"
+    ],
+    "hook": "AI coding assistants like Claude need tight permission controls, especially when they run in shared Lambda environments. Using Attribute‑Based Access Control (ABAC) with IAM tags lets you grant just‑the‑right access without hard‑coding identities.",
+    "angle": "Most teams rely on static IAM roles for AI agents, but ABAC with tags offers a more flexible, principle‑of‑least‑privilege model that scales as your agents multiply.",
+    "gotchaToReveal": "IAM evaluates tag conditions on the assumed role, not the original caller, so if you forget to pass the session tags in the AssumeRole call the request silently fails with AccessDenied, even though the role appears correctly attached."
   }
 ]
