@@ -1,20 +1,5 @@
 [
   {
-    "date": "2026-08-13",
-    "title": "MCP Explained Simply: How Model Context Protocol Actually Works Under the Hood",
-    "service": "MCP",
-    "url": "https://dev.to/dineshgowtham/mcp-explained-simply-how-model-context-protocol-actually-works-under-the-hood-oja",
-    "tags": [
-      "mcp",
-      "aws",
-      "lambda",
-      "nodejs"
-    ],
-    "hook": "Model Context Protocol is revolutionizing how AI models interact with tools and data, but what is it and how does it work? MCP is not just a new standard, it's a game-changer for AI development. In this deep dive, we'll explore the ins and outs of MCP and how it's transforming the AI landscape.",
-    "angle": "MCP is often shrouded in mystery, but its core concept is surprisingly simple. By understanding how MCP works, developers can unlock new possibilities for AI development and create more efficient, scalable, and secure AI applications.",
-    "gotchaToReveal": "MCP 'tools' vs 'resources' vs 'prompts' confuse beginners, and understanding the differences is crucial for successful MCP implementation"
-  },
-  {
     "date": "2026-08-14",
     "title": "Claude Code Assist: How Structured Output Works for Real-World Applications",
     "service": "ClaudeCode",
@@ -1348,5 +1333,20 @@
     "hook": "AI coding assistants like Claude need tight permission controls, especially when they run in shared Lambda environments. Using Attribute‑Based Access Control (ABAC) with IAM tags lets you grant just‑the‑right access without hard‑coding identities.",
     "angle": "Most teams rely on static IAM roles for AI agents, but ABAC with tags offers a more flexible, principle‑of‑least‑privilege model that scales as your agents multiply.",
     "gotchaToReveal": "IAM evaluates tag conditions on the assumed role, not the original caller, so if you forget to pass the session tags in the AssumeRole call the request silently fails with AccessDenied, even though the role appears correctly attached."
+  },
+  {
+    "date": "2026-12-07",
+    "title": "How to Parallelize Claude Code Generation with Step Functions Distributed Map, Explained Simply",
+    "service": "StepFunctions",
+    "url": "https://dev.to/dineshgowtham/how-to-parallelize-claude-code-generation-with-step-functions-distributed-map-explained-simply-1eli",
+    "tags": [
+      "stepfunctions",
+      "lambda",
+      "nodejs",
+      "aicoding"
+    ],
+    "hook": "Scaling AI‑driven code suggestions sounds like you need a fleet of Lambdas and a load balancer. In reality, Step Functions’ Distributed Map can fan out Claude calls across thousands of files with a single state machine. Let’s see how to wire it up and avoid the hidden pitfalls.",
+    "angle": "Most engineers assume massive parallelism requires custom orchestration, but the built‑in Map state gives you massive concurrency and retries out of the box, letting you focus on the prompt logic instead of infrastructure.",
+    "gotchaToReveal": "If you omit Parameters or misuse InputPath, the Map passes the entire array item instead of the expected file key, causing Claude calls to fail with a malformed prompt – the fix is to explicitly map each file’s key via Parameters."
   }
 ]
