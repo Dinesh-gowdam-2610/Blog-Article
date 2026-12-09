@@ -1,20 +1,5 @@
 [
   {
-    "date": "2026-08-14",
-    "title": "How Claude's Vision Capabilities Actually Work: A Step-by-Step Guide",
-    "service": "Claude",
-    "url": "https://dev.to/dineshgowtham/how-claudes-vision-capabilities-actually-work-a-step-by-step-guide-27k7",
-    "tags": [
-      "claude",
-      "visionai",
-      "nodejs",
-      "typescript"
-    ],
-    "hook": "Claude's vision capabilities are revolutionizing how we interact with AI, but have you wondered how they actually work? From reading screenshots to understanding diagrams, Claude's vision is a game-changer. But what's behind this powerful feature?",
-    "angle": "Claude's vision capabilities are not just a novelty, but a powerful tool that can be leveraged in real-world applications, from automating data extraction to enhancing user experience.",
-    "gotchaToReveal": "Claude's vision capabilities can be sensitive to image quality and formatting, requiring careful preprocessing to achieve accurate results"
-  },
-  {
     "date": "2026-08-17",
     "title": "Cursor AI Explained Simply: How the AI-Native Editor Understands Your Whole Codebase",
     "service": "CursorAI",
@@ -1348,5 +1333,20 @@
     "hook": "Imagine your AI coding assistant replying instantly as you type, instead of buffering for seconds. By wiring Claude’s suggestions into Kinesis with enhanced fan‑out, you can deliver sub‑100 ms feedback to a front‑end UI. This post shows exactly how to make that happen in Node.js and TypeScript.",
     "angle": "Most developers assume a basic Kinesis stream is sufficient for low‑latency AI feedback, but without enabling enhanced fan‑out you’ll silently hit throttling and ruin the real‑time experience.",
     "gotchaToReveal": "If you forget to enable the stream’s consumer ARN for enhanced fan‑out, the Lambda falls back to the default 2 MiB/s per shard, causing invisible latency spikes that break the real‑time illusion."
+  },
+  {
+    "date": "2026-12-09",
+    "title": "How to Power a Claude RAG Chatbot with Athena Federated Queries, Explained Simply",
+    "service": "Athena",
+    "url": "https://dev.to/dineshgowtham/how-to-power-a-claude-rag-chatbot-with-athena-federated-queries-explained-simply-5g0m",
+    "tags": [
+      "athena",
+      "rag",
+      "claude",
+      "typescript"
+    ],
+    "hook": "AI coding assistants need up‑to‑date knowledge, but spinning up a vector DB for every log file is overkill. Athena lets you query raw S3 data with SQL, turning your data lake into an instant knowledge base. In this guide you’ll see how a Claude‑driven chatbot can answer code‑base questions directly from Athena results.",
+    "angle": "Most RAG pipelines duplicate data into separate vector stores; using Athena you can keep a single source of truth and let the LLM query it on‑demand.",
+    "gotchaToReveal": "Athena paginates results in 1000‑row batches and returns all column values as strings, so you must implement pagination and type conversion yourself, otherwise the LLM receives malformed data."
   }
 ]
