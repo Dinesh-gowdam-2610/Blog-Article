@@ -1,20 +1,5 @@
 [
   {
-    "date": "2026-08-17",
-    "title": "Cursor AI Explained Simply: How the AI-Native Editor Understands Your Whole Codebase",
-    "service": "CursorAI",
-    "url": "https://dev.to/dineshgowtham/cursor-ai-explained-simply-how-the-ai-native-editor-understands-your-whole-codebase-51nj",
-    "tags": [
-      "cursorai",
-      "nodejs",
-      "typescript",
-      "aiassistants"
-    ],
-    "hook": "Imagine an editor that's not just a plugin, but a full-fledged AI-native workspace. Cursor turns the editor itself into an intelligent coding companion, changing how you develop software. But how does it actually work? What makes it different from traditional editors?",
-    "angle": "By understanding how Cursor's codebase indexing and rules files work, developers can unlock a new level of productivity and efficiency in their coding workflow. However, getting the most out of Cursor requires understanding its limitations and potential pitfalls.",
-    "gotchaToReveal": "The importance of providing clear and specific prompts to avoid vague edits, and the need for careful review when using agent mode for multi-file changes."
-  },
-  {
     "date": "2026-08-19",
     "title": "How to Run a Resilient AI Agent on ECS Fargate Spot — Service Connect, Retry Logic, and Blue/Green Deploys",
     "service": "ECS",
@@ -1348,5 +1333,20 @@
     "hook": "AI coding assistants need up‑to‑date knowledge, but spinning up a vector DB for every log file is overkill. Athena lets you query raw S3 data with SQL, turning your data lake into an instant knowledge base. In this guide you’ll see how a Claude‑driven chatbot can answer code‑base questions directly from Athena results.",
     "angle": "Most RAG pipelines duplicate data into separate vector stores; using Athena you can keep a single source of truth and let the LLM query it on‑demand.",
     "gotchaToReveal": "Athena paginates results in 1000‑row batches and returns all column values as strings, so you must implement pagination and type conversion yourself, otherwise the LLM receives malformed data."
+  },
+  {
+    "date": "2026-12-10",
+    "title": "How VPC Lattice Enables Secure, Load‑Balancer‑Free Communication for Claude‑Powered AI Agents, Explained Simply",
+    "service": "VPC",
+    "url": "https://dev.to/dineshgowtham/how-vpc-lattice-enables-secure-load-balancer-free-communication-for-claude-powered-ai-agents-2olo",
+    "tags": [
+      "vpc",
+      "lambda",
+      "nodejs",
+      "ai"
+    ],
+    "hook": "AI agents often need a public endpoint, which pushes teams to add load balancers or expose Lambdas directly. VPC Lattice lets you keep traffic inside your private network while still giving each agent a stable DNS name. This post shows how to wire a Claude‑powered Lambda behind Lattice in just a few steps.",
+    "angle": "Most engineers assume a load balancer is required for service‑to‑service AI calls, but Lattice provides a simpler, more secure alternative.",
+    "gotchaToReveal": "Lattice doesn’t auto‑grant the Lambda invoke permission – you must attach a resource‑based policy to the function or add lambda:InvokeFunction to the service’s IAM role, otherwise calls fail with AccessDeniedException."
   }
 ]
