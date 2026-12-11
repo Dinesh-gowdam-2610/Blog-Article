@@ -1,21 +1,6 @@
 [
   {
     "date": "2026-08-19",
-    "title": "How to Run a Resilient AI Agent on ECS Fargate Spot — Service Connect, Retry Logic, and Blue/Green Deploys",
-    "service": "ECS",
-    "url": "https://dev.to/dineshgowtham/how-to-run-a-resilient-ai-agent-on-ecs-fargate-spot-service-connect-retry-logic-and-bluegreen-2mab",
-    "tags": [
-      "aiagents",
-      "ecs",
-      "nodejs",
-      "typescript"
-    ],
-    "hook": "Container‑based AI agents get tripped up by spot interruptions, but you can turn that weakness into a strength. In this guide we stitch together Service Connect, smart retry handling, and CDK‑driven blue/green pipelines so your agent stays alive and up‑to‑date. You’ll walk away with a production‑ready pattern you can drop into any Node.js/TypeScript project.",
-    "angle": "Most tutorials push AI agents onto Lambda or CloudRun, claiming serverless is the only sensible path—yet containers give you the long‑running control and networking flexibility needed for true autonomous agents.",
-    "gotchaToReveal": "Spot interruptions surface inside the container as generic network errors (e.g., ECONNRESET) rather than a distinct ECS error, so you must handle them in‑process and signal task failure to let ECS reschedule the task."
-  },
-  {
-    "date": "2026-08-19",
     "title": "Bedrock Grok 4.6 Explained Simply: Prompt Caching, Token Efficiency, and Node.js 22 Integration",
     "service": "Bedrock",
     "url": "https://dev.to/dineshgowtham/bedrock-grok-46-explained-simply-prompt-caching-token-efficiency-and-nodejs-22-integration-4o26",
@@ -1348,5 +1333,20 @@
     "hook": "AI agents often need a public endpoint, which pushes teams to add load balancers or expose Lambdas directly. VPC Lattice lets you keep traffic inside your private network while still giving each agent a stable DNS name. This post shows how to wire a Claude‑powered Lambda behind Lattice in just a few steps.",
     "angle": "Most engineers assume a load balancer is required for service‑to‑service AI calls, but Lattice provides a simpler, more secure alternative.",
     "gotchaToReveal": "Lattice doesn’t auto‑grant the Lambda invoke permission – you must attach a resource‑based policy to the function or add lambda:InvokeFunction to the service’s IAM role, otherwise calls fail with AccessDeniedException."
+  },
+  {
+    "date": "2026-12-12",
+    "title": "How to Use Amazon EventBridge Scheduler to Run a Daily Claude-Powered Code Review Bot, Explained Simply",
+    "service": "Scheduler",
+    "url": "https://dev.to/dineshgowtham/how-to-use-amazon-eventbridge-scheduler-to-run-a-daily-claude-powered-code-review-bot-explained-2e52",
+    "tags": [
+      "scheduler",
+      "nodejs",
+      "lambda",
+      "claude"
+    ],
+    "hook": "Scheduling AI-driven jobs used to mean wrestling with CloudWatch Events and fragile cron syntax. Today you can let EventBridge Scheduler handle the timing, retries, and flexible windows for you. Learn how to wire a daily Claude code-review Lambda in minutes.",
+    "angle": "Old CloudWatch Event schedules are a relic; Scheduler’s flexible windows let you rate-limit expensive LLM calls without custom logic.",
+    "gotchaToReveal": "Scheduler delivers the event payload under the ‘detail’ key differently than CloudWatch Events, so if you reuse old handler code you’ll get undefined values and duplicate LLM invocations."
   }
 ]
