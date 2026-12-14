@@ -1,20 +1,5 @@
 [
   {
-    "date": "2026-08-19",
-    "title": "Bedrock Grok 4.6 Explained Simply: Prompt Caching, Token Efficiency, and Node.js 22 Integration",
-    "service": "Bedrock",
-    "url": "https://dev.to/dineshgowtham/bedrock-grok-46-explained-simply-prompt-caching-token-efficiency-and-nodejs-22-integration-4o26",
-    "tags": [
-      "bedrock",
-      "nodejs",
-      "typescript",
-      "promptengineering"
-    ],
-    "hook": "Bedrock just added Grok 4.6, and it’s not just a bigger model – it brings built‑in prompt caching that can slash latency and token usage. Yet most engineers miss the subtle config tricks that unlock its power. This post shows you exactly how to tap into those features from a Node.js 22 app.",
-    "angle": "Most tutorials treat Bedrock as a black‑box API, ignoring the new caching layer that can change how you design prompts and handle streaming responses.",
-    "gotchaToReveal": "Bedrock’s default maxTokens is 4 096 for Grok 4.6; if you exceed it while streaming, the service silently truncates the output unless you check the response’s ‘truncated’ flag"
-  },
-  {
     "date": "2026-08-20",
     "title": "How to Deploy a Retrieval‑Augmented Generation API on AWS App Runner — Explained Simply",
     "service": "AppRunner",
@@ -1348,5 +1333,20 @@
     "hook": "Scheduling AI-driven jobs used to mean wrestling with CloudWatch Events and fragile cron syntax. Today you can let EventBridge Scheduler handle the timing, retries, and flexible windows for you. Learn how to wire a daily Claude code-review Lambda in minutes.",
     "angle": "Old CloudWatch Event schedules are a relic; Scheduler’s flexible windows let you rate-limit expensive LLM calls without custom logic.",
     "gotchaToReveal": "Scheduler delivers the event payload under the ‘detail’ key differently than CloudWatch Events, so if you reuse old handler code you’ll get undefined values and duplicate LLM invocations."
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Node:test Snapshot Testing for Claude Prompt Outputs, Explained Simply",
+    "service": "NodeJSTesting",
+    "url": "https://dev.to/dineshgowtham/nodetest-snapshot-testing-for-claude-prompt-outputs-explained-simply-2567",
+    "tags": [
+      "nodejs",
+      "testing",
+      "bedrock",
+      "promptengineering"
+    ],
+    "hook": "Snapshot testing lets you lock in the exact shape of an AI model’s response, catching regressions before they ship. With Node.js 22’s built‑in test runner you no longer need Jest to verify Claude‑generated code snippets. This post shows how to turn those AI outputs into reliable, auto‑updating snapshots.",
+    "angle": "Most engineers assume Jest is the only way to do snapshot testing, but the new node:test features are fast, zero‑dependency, and perfect for AI‑driven workflows.",
+    "gotchaToReveal": "Because node:test writes snapshots synchronously, forgetting to await the Bedrock call results in empty or stale snapshots – a subtle bug that Jest hides with its own async handling."
   }
 ]
