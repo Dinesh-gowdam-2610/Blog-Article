@@ -1,21 +1,6 @@
 [
   {
     "date": "2026-08-20",
-    "title": "How to Deploy a Retrieval‑Augmented Generation API on AWS App Runner — Explained Simply",
-    "service": "AppRunner",
-    "url": "https://dev.to/dineshgowtham/how-to-deploy-a-retrieval-augmented-generation-api-on-aws-app-runner-explained-simply-16lg",
-    "tags": [
-      "aws",
-      "apprunner",
-      "nodejs",
-      "rag"
-    ],
-    "hook": "You can spin up a production‑grade RAG service without wrestling with EC2, Fargate, or complex Terraform. In a few minutes you’ll have a Node.js 22 API that pulls relevant chunks from DynamoDB vector search and calls Claude for answer generation, all running on App Runner’s fully managed platform.",
-    "angle": "Most engineers assume only ECS or Lambda can host AI‑heavy workloads, but App Runner’s VPC connector and native scaling make it a hidden gem for low‑latency RAG APIs.",
-    "gotchaToReveal": "App Runner’s VPC connector requires the security group to allow outbound HTTPS to the DynamoDB VPC endpoint; forgetting this results in “AccessDeniedException” errors that look like credential problems."
-  },
-  {
-    "date": "2026-08-20",
     "title": "Instant AI Code Reviews with S3 Object Lambda: How to Get Claude Feedback at Read Time",
     "service": "S3",
     "url": "https://dev.to/dineshgowtham/instant-ai-code-reviews-with-s3-object-lambda-how-to-get-claude-feedback-at-read-time-1pp0",
@@ -1348,5 +1333,20 @@
     "hook": "Snapshot testing lets you lock in the exact shape of an AI model’s response, catching regressions before they ship. With Node.js 22’s built‑in test runner you no longer need Jest to verify Claude‑generated code snippets. This post shows how to turn those AI outputs into reliable, auto‑updating snapshots.",
     "angle": "Most engineers assume Jest is the only way to do snapshot testing, but the new node:test features are fast, zero‑dependency, and perfect for AI‑driven workflows.",
     "gotchaToReveal": "Because node:test writes snapshots synchronously, forgetting to await the Bedrock call results in empty or stale snapshots – a subtle bug that Jest hides with its own async handling."
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Type‑Safe Claude Tool Calls in Bedrock with TypeScript 5.5’s satisfies, Explained Simply",
+    "service": "Bedrock",
+    "url": "https://dev.to/dineshgowtham/type-safe-claude-tool-calls-in-bedrock-with-typescript-55s-satisfies-explained-simply-4p6f",
+    "tags": [
+      "typescript",
+      "bedrock",
+      "claude",
+      "promptengineering"
+    ],
+    "hook": "Claude can now call your own functions, but a mismatched request payload silently breaks the conversation. Using TypeScript’s new satisfies keyword you can catch those mismatches at compile time and keep your Lambda rock‑solid.",
+    "angle": "Most guides treat Bedrock calls as untyped JSON, leading to subtle bugs; a type‑first approach eliminates them without sacrificing flexibility.",
+    "gotchaToReveal": "Bedrock returns the tool‑call payload as a raw string; satisfies only checks at compile time, so you still need runtime parsing and validation to avoid malformed JSON crashes"
   }
 ]
