@@ -1,20 +1,5 @@
 [
   {
-    "date": "2026-08-20",
-    "title": "Instant AI Code Reviews with S3 Object Lambda: How to Get Claude Feedback at Read Time",
-    "service": "S3",
-    "url": "https://dev.to/dineshgowtham/instant-ai-code-reviews-with-s3-object-lambda-how-to-get-claude-feedback-at-read-time-1pp0",
-    "tags": [
-      "ai",
-      "s3",
-      "nodejs",
-      "promptengineering"
-    ],
-    "hook": "Imagine pulling a source file from S3 and instantly seeing AI‑generated review comments, without a separate CI job. With S3 Object Lambda you can inject Claude (or any LLM) into the read path, turning storage into a live code‑analysis service. This post shows exactly how to make that happen.",
-    "angle": "Most teams treat AI code review as a post‑commit step, but by leveraging S3 Object Lambda you can shift the feedback loop to the moment the code is accessed, challenging the conventional CI‑only mindset.",
-    "gotchaToReveal": "Object Lambda does not inherit the source bucket’s IAM policies; you must grant s3-object-lambda:InvokeFunction on the Lambda and also add s3:GetObject on the underlying bucket, otherwise reads fail with AccessDenied."
-  },
-  {
     "date": "2026-08-24",
     "title": "ElastiCache for RAG: How to Store and Query Embeddings in Redis with Node.js and TypeScript",
     "service": "ElastiCache",
@@ -1348,5 +1333,20 @@
     "hook": "Claude can now call your own functions, but a mismatched request payload silently breaks the conversation. Using TypeScript’s new satisfies keyword you can catch those mismatches at compile time and keep your Lambda rock‑solid.",
     "angle": "Most guides treat Bedrock calls as untyped JSON, leading to subtle bugs; a type‑first approach eliminates them without sacrificing flexibility.",
     "gotchaToReveal": "Bedrock returns the tool‑call payload as a raw string; satisfies only checks at compile time, so you still need runtime parsing and validation to avoid malformed JSON crashes"
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Zod v4 Meets Claude: Validating AI Tool‑Call Responses from S3 in a TypeScript Lambda, Explained Simply",
+    "service": "S3",
+    "url": "https://dev.to/dineshgowtham/zod-v4-meets-claude-validating-ai-tool-call-responses-from-s3-in-a-typescript-lambda-explained-1g6b",
+    "tags": [
+      "typescript",
+      "zod",
+      "s3",
+      "lambda"
+    ],
+    "hook": "LLMs like Claude are powerful, but their JSON output can be malformed or subtly wrong. By pulling a schema from S3 and running it through Zod v4, you get cheap, type‑safe guarantees before any business logic runs. This post shows you how to wire the whole flow together in a single Lambda.",
+    "angle": "Most engineers trust LLM output out of the box, yet that trust is a hidden source of bugs; schema validation with the new Zod v4 turns guesswork into a compile‑time‑ish safety net.",
+    "gotchaToReveal": "Zod v4 dropped the .merge() method; trying to combine two schemas with .merge() now throws, so you must switch to .extend() or the new .and() combinator."
   }
 ]
