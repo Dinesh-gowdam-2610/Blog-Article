@@ -1,20 +1,5 @@
 [
   {
-    "date": "2026-08-24",
-    "title": "AI Agents with SQS and Lambda: Build a Plan‑Act‑Observe Loop in Node.js",
-    "service": "SQS",
-    "url": "https://dev.to/dineshgowtham/ai-agents-with-sqs-and-lambda-build-a-plan-act-observe-loop-in-nodejs-32n7",
-    "tags": [
-      "aiagents",
-      "sqs",
-      "lambda",
-      "typescript"
-    ],
-    "hook": "You’ve seen flashy EventBridge Pipes demos, but they hide the mechanics of an autonomous AI agent. In just a few lines of TypeScript you can wire SQS and Lambda together to give your LLM a reliable tool‑use loop. Let’s demystify the messaging backbone that makes the agent think, act, and observe.",
-    "angle": "While most engineers default to EventBridge Pipes for LLM tool calls, a plain SQS‑Lambda pair offers transparent control, easier debugging, and true at‑least‑once semantics.",
-    "gotchaToReveal": "If the SQS visibility timeout is shorter than the Lambda processing time, the same task can be delivered twice, causing duplicate external calls – a subtle bug that looks like the agent “hallucinating” actions."
-  },
-  {
     "date": "2026-08-25",
     "title": "EventBridge Pipes for AI Agents: Building a Self‑Contained Plan‑Act‑Observe Loop in Node.js",
     "service": "EventBridge",
@@ -1348,5 +1333,20 @@
     "hook": "Every time your Lambda calls Claude you resend the same long system prompt—wasting time and tokens. Claude can cache that prompt on the server side, turning a multi‑second round‑trip into a near‑instant reply. This post shows exactly how to enable and use prompt caching in a real Lambda function.",
     "angle": "Developers assume they must always ship the full prompt, but Claude’s cacheControl feature lets you treat the prompt as immutable state and reuse it across calls, dramatically improving latency.",
     "gotchaToReveal": "Claude’s cache key is a SHA‑256 of the exact JSON payload; even a stray whitespace or different property order breaks the cache, so you must serialize the prompt with a stable, sorted‑keys function before storing or reusing it"
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Promise.withResolvers() Simplified: Building Faster Claude Tool Calls in Node.js on App Runner, Explained Simply",
+    "service": "AppRunner",
+    "url": "https://dev.to/dineshgowtham/promisewithresolvers-simplified-building-faster-claude-tool-calls-in-nodejs-on-app-runner-9g",
+    "tags": [
+      "nodejs",
+      "aws",
+      "promise",
+      "claude"
+    ],
+    "hook": "Developers drown in boilerplate when wiring Claude’s tool‑call API to async code. The new Promise.withResolvers API lets you write clean, race‑free calls in just two lines. Discover how to shrink that noise and make your App Runner service respond instantly.",
+    "angle": "Most codebases treat async LLM calls as a pain and over‑wrap them in custom promise helpers; embracing the native Promise.withResolvers eliminates that layer and uncovers hidden timing bugs.",
+    "gotchaToReveal": "If you forget to call resolve or reject, the promise never settles, causing the HTTP request to hang indefinitely – a subtle bug that surfaces only under load."
   }
 ]
