@@ -1,21 +1,6 @@
 [
   {
     "date": "2026-08-25",
-    "title": "EventBridge Pipes for AI Agents: Building a Self‑Contained Plan‑Act‑Observe Loop in Node.js",
-    "service": "EventBridge",
-    "url": "https://dev.to/dineshgowtham/eventbridge-pipes-for-ai-agents-building-a-self-contained-plan-act-observe-loop-in-nodejs-1oi",
-    "tags": [
-      "eventbridge",
-      "lambda",
-      "nodejs",
-      "aiagents"
-    ],
-    "hook": "Imagine an AI agent that can plan, act, and observe without a single Lambda function acting as glue. EventBridge Pipes let you stitch together LLM calls, tool invocations, and feedback loops with declarative wiring. This post shows exactly how to wire that up.",
-    "angle": "Most teams still reach for Lambda glue, but Pipes give you built-in retries, scaling, and observability—making the agent loop simpler and more reliable.",
-    "gotchaToReveal": "Pipes don’t automatically propagate Lambda errors to the source; you must configure a dead-letter queue or a retry policy, otherwise the agent loop silently stops."
-  },
-  {
-    "date": "2026-08-25",
     "title": "Prompt Engineering with Claude: Getting Reliable JSON Output in TypeScript",
     "service": "PromptEngineering",
     "url": "https://dev.to/dineshgowtham/prompt-engineering-with-claude-getting-reliable-json-output-in-typescript-5b42",
@@ -1348,5 +1333,20 @@
     "hook": "Developers drown in boilerplate when wiring Claude’s tool‑call API to async code. The new Promise.withResolvers API lets you write clean, race‑free calls in just two lines. Discover how to shrink that noise and make your App Runner service respond instantly.",
     "angle": "Most codebases treat async LLM calls as a pain and over‑wrap them in custom promise helpers; embracing the native Promise.withResolvers eliminates that layer and uncovers hidden timing bugs.",
     "gotchaToReveal": "If you forget to call resolve or reject, the promise never settles, causing the HTTP request to hang indefinitely – a subtle bug that surfaces only under load."
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Streaming LLM Tokens with API Gateway and SSE: How to Build a Real‑Time Claude Chat Endpoint, Explained Simply",
+    "service": "APIGateway",
+    "url": "https://dev.to/dineshgowtham/streaming-llm-tokens-with-api-gateway-and-sse-how-to-build-a-real-time-claude-chat-endpoint-5a67",
+    "tags": [
+      "apigateway",
+      "serversentevents",
+      "llmintegration",
+      "nodejs"
+    ],
+    "hook": "Chat users expect words to appear as they’re generated, not after the whole answer is ready. Streaming tokens via Server‑Sent Events (SSE) delivers that experience, but the required HTTP headers and keep‑alive quirks trip up most engineers. This guide walks you through wiring API Gateway, a lightweight Node.js 22 handler, and Claude on Bedrock into a production‑ready SSE pipeline.",
+    "angle": "Most LLM tutorials stop at a single JSON payload, ignoring the UX boost of token‑level streaming and the subtle API Gateway settings that silently break it.",
+    "gotchaToReveal": "API Gateway’s default payload format strips the ‘Transfer‑Encoding: chunked’ header needed for SSE; you must enable the HTTP API’s ‘payload format version 2.0’ and manually set the ‘Cache‑Control: no‑cache’ header or the client will hang waiting for data"
   }
 ]
