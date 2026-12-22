@@ -1,20 +1,5 @@
 [
   {
-    "date": "2026-08-25",
-    "title": "Prompt Engineering with Claude: Getting Reliable JSON Output in TypeScript",
-    "service": "PromptEngineering",
-    "url": "https://dev.to/dineshgowtham/prompt-engineering-with-claude-getting-reliable-json-output-in-typescript-5b42",
-    "tags": [
-      "promptengineering",
-      "claude",
-      "nodejs",
-      "typescript"
-    ],
-    "hook": "When LLMs return malformed JSON, your automation breaks. Learn how to coax Claude into producing strict, parse‑ready structures every time. We’ll walk through a real TypeScript example you can drop into production.",
-    "angle": "Most prompt‑engineering guides stop at “ask for JSON”. The hidden truth is that without proper schema enforcement and TypeScript typing, you’ll still get surprises.",
-    "gotchaToReveal": "Claude can still emit extra fields or stray commas even when you request a schema; you must validate with a runtime parser and optionally retry with a stricter prompt."
-  },
-  {
     "date": "2026-08-26",
     "title": "How to Combine Claude’s Function Calling with SNS FIFO for Reliable, Ordered AI Notifications",
     "service": "SNS",
@@ -1348,5 +1333,20 @@
     "hook": "Chat users expect words to appear as they’re generated, not after the whole answer is ready. Streaming tokens via Server‑Sent Events (SSE) delivers that experience, but the required HTTP headers and keep‑alive quirks trip up most engineers. This guide walks you through wiring API Gateway, a lightweight Node.js 22 handler, and Claude on Bedrock into a production‑ready SSE pipeline.",
     "angle": "Most LLM tutorials stop at a single JSON payload, ignoring the UX boost of token‑level streaming and the subtle API Gateway settings that silently break it.",
     "gotchaToReveal": "API Gateway’s default payload format strips the ‘Transfer‑Encoding: chunked’ header needed for SSE; you must enable the HTTP API’s ‘payload format version 2.0’ and manually set the ‘Cache‑Control: no‑cache’ header or the client will hang waiting for data"
+  },
+  {
+    "date": "2026-12-22",
+    "title": "Zero‑Cost Tracing for Claude AI Agents: Using Node.js diagnostics_channel with AWS X‑Ray, Explained Simply",
+    "service": "XRay",
+    "url": "https://dev.to/dineshgowtham/zero-cost-tracing-for-claude-ai-agents-using-nodejs-diagnosticschannel-with-aws-x-ray-explained-1nob",
+    "tags": [
+      "aws",
+      "xray",
+      "nodejs",
+      "aiagents"
+    ],
+    "hook": "You can see every Claude tool call, latency spike, and error without adding a single line of third‑party logging. By marrying Node’s built‑in diagnostics_channel with AWS X‑Ray you get end‑to‑end visibility for free. The result is a debuggable AI‑assistant that behaves like any other microservice.",
+    "angle": "Most engineers think AI agents are a black box that needs heavyweight APM; in reality a tiny Node feature plus X‑Ray gives you production‑grade tracing.",
+    "gotchaToReveal": "If you create diagnostics events outside the async context captured by X‑Ray, the subsegment is lost, producing gaps in the trace."
   }
 ]
