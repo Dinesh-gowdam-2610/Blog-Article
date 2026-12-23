@@ -1,21 +1,6 @@
 [
   {
     "date": "2026-08-26",
-    "title": "How to Combine Claude’s Function Calling with SNS FIFO for Reliable, Ordered AI Notifications",
-    "service": "SNS",
-    "url": "https://dev.to/dineshgowtham/how-to-combine-claudes-function-calling-with-sns-fifo-for-reliable-ordered-ai-notifications-5b6n",
-    "tags": [
-      "aws",
-      "sns",
-      "lambda",
-      "nodejs"
-    ],
-    "hook": "LLMs can now call tools, but turning their output into a trustworthy event stream is still a puzzle. In this post we wire Claude’s function‑calling to an SNS FIFO topic, giving you ordered, deduplicated notifications that downstream Lambda functions can consume with zero‑loss guarantees.",
-    "angle": "Most engineers treat SNS as a blunt‑force fan‑out, overlooking its FIFO capabilities that make it perfect for deterministic AI‑driven workflows.",
-    "gotchaToReveal": "SNS FIFO only guarantees ordering within a MessageGroupId; mixing groups can break order, and deduplication IDs must be unique per 5‑minute window or messages will be silently dropped."
-  },
-  {
-    "date": "2026-08-26",
     "title": "Claude Function Calling on Bedrock: Wiring a Stateless Lambda for Real‑Time AI Actions",
     "service": "Bedrock",
     "url": "https://dev.to/dineshgowtham/claude-function-calling-on-bedrock-wiring-a-stateless-lambda-for-real-time-ai-actions-39h1",
@@ -1348,5 +1333,20 @@
     "hook": "You can see every Claude tool call, latency spike, and error without adding a single line of third‑party logging. By marrying Node’s built‑in diagnostics_channel with AWS X‑Ray you get end‑to‑end visibility for free. The result is a debuggable AI‑assistant that behaves like any other microservice.",
     "angle": "Most engineers think AI agents are a black box that needs heavyweight APM; in reality a tiny Node feature plus X‑Ray gives you production‑grade tracing.",
     "gotchaToReveal": "If you create diagnostics events outside the async context captured by X‑Ray, the subsegment is lost, producing gaps in the trace."
+  },
+  {
+    "date": "2026-12-23",
+    "title": "Prompt Engineering with TypeScript 7.1: Using the ‘satisfies’ Operator for Type‑Safe Claude Tool Calls, Explained Simply",
+    "service": "TypeScript55",
+    "url": "https://dev.to/dineshgowtham/prompt-engineering-with-typescript-71-using-the-satisfies-operator-for-type-safe-claude-tool-ek2",
+    "tags": [
+      "promptengineering",
+      "typescript",
+      "claude",
+      "ai"
+    ],
+    "hook": "Typed prompts sound like a dream, but most engineers still paste raw strings into Claude and hope they line up. With TypeScript 7.1 you can let the compiler verify the shape of every tool‑call payload before a single network request leaves your box. This post shows exactly how to turn that dream into reality.",
+    "angle": "Most devs treat LLM prompts as untyped text, yet a single typo can break an entire AI workflow – the new satisfies operator lets you catch those errors at compile time, dramatically raising reliability.",
+    "gotchaToReveal": "The satisfies operator only checks types at compile time – it won’t catch mismatched runtime JSON, so you still need runtime validation (e.g., Zod) to avoid malformed tool‑call payloads."
   }
 ]
