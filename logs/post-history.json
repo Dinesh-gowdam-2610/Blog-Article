@@ -1,20 +1,5 @@
 [
   {
-    "date": "2026-08-26",
-    "title": "Claude Function Calling on Bedrock: Wiring a Stateless Lambda for Real‑Time AI Actions",
-    "service": "Bedrock",
-    "url": "https://dev.to/dineshgowtham/claude-function-calling-on-bedrock-wiring-a-stateless-lambda-for-real-time-ai-actions-39h1",
-    "tags": [
-      "aws",
-      "bedrock",
-      "lambda",
-      "typescript"
-    ],
-    "hook": "Developers love the idea of LLMs that can call your code, but most examples drown in boilerplate or require heavyweight orchestration. In just a few lines you can let Claude on Bedrock trigger a Lambda, update a DynamoDB table, and respond instantly to an API call. This post shows exactly how.",
-    "angle": "While many assume function calling needs a full micro‑service mesh, a single serverless Lambda is enough to turn LLM suggestions into reliable side‑effects.",
-    "gotchaToReveal": "Bedrock’s streaming response wraps the tool call in a \"toolResult\" field only when stream=true, so the same TypeScript type won’t match non‑streaming calls – you must handle both shapes."
-  },
-  {
     "date": "2026-08-27",
     "title": "Claude Function Calling with API Gateway: Build a Secure Serverless LLM Endpoint",
     "service": "APIGateway",
@@ -1348,5 +1333,20 @@
     "hook": "Typed prompts sound like a dream, but most engineers still paste raw strings into Claude and hope they line up. With TypeScript 7.1 you can let the compiler verify the shape of every tool‑call payload before a single network request leaves your box. This post shows exactly how to turn that dream into reality.",
     "angle": "Most devs treat LLM prompts as untyped text, yet a single typo can break an entire AI workflow – the new satisfies operator lets you catch those errors at compile time, dramatically raising reliability.",
     "gotchaToReveal": "The satisfies operator only checks types at compile time – it won’t catch mismatched runtime JSON, so you still need runtime validation (e.g., Zod) to avoid malformed tool‑call payloads."
+  },
+  {
+    "date": "2026-12-25",
+    "title": "How to Deploy a Persistent Claude AI Agent on EC2 and Orchestrate Tool Calls with EventBridge, Explained Simply",
+    "service": "EC2",
+    "url": "https://dev.to/dineshgowtham/how-to-deploy-a-persistent-claude-ai-agent-on-ec2-and-orchestrate-tool-calls-with-eventbridge-369e",
+    "tags": [
+      "aiagents",
+      "ec2",
+      "eventbridge",
+      "nodejs"
+    ],
+    "hook": "AI agents are often demoed on serverless functions, but real‑world tasks need state, low latency, and tight control over networking. By running a Claude‑powered agent on a dedicated EC2 instance you get a persistent environment that can remember plans across calls. Pair it with EventBridge Pipes and you have a clean, observable way to hand off work to external tools.",
+    "angle": "While serverless sounds cheap, it forces you to rebuild agent state on every invocation—an unnecessary pain for long‑running planning loops. A modest EC2 instance lets you keep the agent alive, reduce round‑trip latency, and still enjoy AWS‑native event routing.",
+    "gotchaToReveal": "Instance‑metadata credentials only refresh every six hours; if you don’t refresh the Bedrock client token inside the long‑running loop you’ll hit auth errors after the first refresh cycle"
   }
 ]
