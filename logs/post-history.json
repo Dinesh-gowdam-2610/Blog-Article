@@ -1,20 +1,5 @@
 [
   {
-    "date": "2026-08-27",
-    "title": "Claude Function Calling with API Gateway: Build a Secure Serverless LLM Endpoint",
-    "service": "APIGateway",
-    "url": "https://dev.to/dineshgowtham/claude-function-calling-with-api-gateway-build-a-secure-serverless-llm-endpoint-1dom",
-    "tags": [
-      "claude",
-      "apigateway",
-      "lambda",
-      "typescript"
-    ],
-    "hook": "When Claude wants to run code, you need a webhook it can call. Most teams slam together a Lambda URL, but that skips critical security and versioning features. Learn how API Gateway + Lambda gives you a production‑grade, type‑safe bridge for Claude’s function calls.",
-    "angle": "Most developers assume a plain Lambda URL is enough for Claude’s function calls, ignoring the auth, throttling and observability that API Gateway provides.",
-    "gotchaToReveal": "API Gateway’s default non‑proxy integration strips nested objects, causing Claude’s arguments to be silently dropped unless you enable Lambda proxy or a custom mapping template."
-  },
-  {
     "date": "2026-08-28",
     "title": "Prompt Caching at the Edge: Using CloudFront Functions and Lambda to Speed Up Claude Calls",
     "service": "CloudFront",
@@ -1348,5 +1333,20 @@
     "hook": "AI agents are often demoed on serverless functions, but real‑world tasks need state, low latency, and tight control over networking. By running a Claude‑powered agent on a dedicated EC2 instance you get a persistent environment that can remember plans across calls. Pair it with EventBridge Pipes and you have a clean, observable way to hand off work to external tools.",
     "angle": "While serverless sounds cheap, it forces you to rebuild agent state on every invocation—an unnecessary pain for long‑running planning loops. A modest EC2 instance lets you keep the agent alive, reduce round‑trip latency, and still enjoy AWS‑native event routing.",
     "gotchaToReveal": "Instance‑metadata credentials only refresh every six hours; if you don’t refresh the Bedrock client token inside the long‑running loop you’ll hit auth errors after the first refresh cycle"
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Prompt Engineering for Code: How Few‑Shot, Role, and Constraint Prompts Supercharge Claude on SageMaker, Explained Simply",
+    "service": "SageMaker",
+    "url": "https://dev.to/dineshgowtham/prompt-engineering-for-code-how-few-shot-role-and-constraint-prompts-supercharge-claude-on-32im",
+    "tags": [
+      "promptengineering",
+      "aws",
+      "nodejs",
+      "sagemaker"
+    ],
+    "hook": "A sprawling description rarely beats a handful of laser‑focused examples. In the world of Claude‑powered code generation, the right prompt can shrink debugging time from hours to minutes. This post shows exactly how to craft those prompts and run them through a SageMaker endpoint with Node.js.",
+    "angle": "Developers assume more words = better results, yet disciplined few‑shot prompting delivers higher quality code with lower latency.",
+    "gotchaToReveal": "SageMaker’s payload size limit (4 KB) is lower than Bedrock’s token limit, so you must truncate examples or use token counting otherwise the request fails."
   }
 ]
