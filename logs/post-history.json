@@ -1,21 +1,6 @@
 [
   {
     "date": "2026-08-28",
-    "title": "Prompt Caching at the Edge: Using CloudFront Functions and Lambda to Speed Up Claude Calls",
-    "service": "CloudFront",
-    "url": "https://dev.to/dineshgowtham/prompt-caching-at-the-edge-using-cloudfront-functions-and-lambda-to-speed-up-claude-calls-cbl",
-    "tags": [
-      "cloudfront",
-      "lambda",
-      "nodejs",
-      "promptcaching"
-    ],
-    "hook": "LLM APIs like Claude feel snappy—until latency spikes hit your users. By caching prompt‑response pairs right at the edge, you can cut round‑trip time to milliseconds. This post shows you how to make that happen with CloudFront Functions and a Lambda origin.",
-    "angle": "Most engineers treat LLM latency as a given, but with edge‑level caching you can make AI responses practically instant without sacrificing freshness.",
-    "gotchaToReveal": "CloudFront Functions cannot make outbound HTTP calls, so trying to call Claude directly from the function results in a 502 error; you must let Lambda handle the API call and only use the function for KV look‑ups."
-  },
-  {
-    "date": "2026-08-28",
     "title": "How to Automate Pull‑Request Code Reviews with ChatGPT’s Function Calling and AWS Lambda (Node.js/TypeScript)",
     "service": "ChatGPTForEngineers",
     "url": "https://dev.to/dineshgowtham/how-to-automate-pull-request-code-reviews-with-chatgpts-function-calling-and-aws-lambda-3904",
@@ -1348,5 +1333,20 @@
     "hook": "A sprawling description rarely beats a handful of laser‑focused examples. In the world of Claude‑powered code generation, the right prompt can shrink debugging time from hours to minutes. This post shows exactly how to craft those prompts and run them through a SageMaker endpoint with Node.js.",
     "angle": "Developers assume more words = better results, yet disciplined few‑shot prompting delivers higher quality code with lower latency.",
     "gotchaToReveal": "SageMaker’s payload size limit (4 KB) is lower than Bedrock’s token limit, so you must truncate examples or use token counting otherwise the request fails."
+  },
+  {
+    "date": "2026-12-29",
+    "title": "How to Add Claude as an Automated Pull‑Request Reviewer in AWS CodeBuild, Explained Simply",
+    "service": "CodeBuild",
+    "url": "https://dev.to/dineshgowtham/how-to-add-claude-as-an-automated-pull-request-reviewer-in-aws-codebuild-explained-simply-33e2",
+    "tags": [
+      "codebuild",
+      "codecommit",
+      "claude",
+      "ai"
+    ],
+    "hook": "Imagine your CI pipeline not only compiles code but also writes back smart, context‑aware review comments—without a human ever opening a PR. By wiring Claude into CodeBuild you get AI‑driven feedback that can fail builds on risky changes. This post shows you how to turn that vision into a daily workflow you can run today.",
+    "angle": "AI code review feels like a novelty, but the real value lies in making LLM feedback deterministic enough for automated pipelines, and handling the model’s context limits gracefully.",
+    "gotchaToReveal": "Claude will silently truncate over‑length diffs, so you must implement explicit chunking and re‑assembly, otherwise the model may miss critical changes."
   }
 ]
