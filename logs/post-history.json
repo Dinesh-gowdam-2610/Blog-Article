@@ -1,20 +1,5 @@
 [
   {
-    "date": "2026-08-28",
-    "title": "How to Automate Pull‑Request Code Reviews with ChatGPT’s Function Calling and AWS Lambda (Node.js/TypeScript)",
-    "service": "ChatGPTForEngineers",
-    "url": "https://dev.to/dineshgowtham/how-to-automate-pull-request-code-reviews-with-chatgpts-function-calling-and-aws-lambda-3904",
-    "tags": [
-      "aicodingassistants",
-      "chatgpt",
-      "nodejs",
-      "typescript"
-    ],
-    "hook": "AI code reviewers sound risky, but OpenAI’s function‑calling lets you turn a language model into a deterministic reviewer. In a few lines of TypeScript you can parse a PR diff, ask ChatGPT to generate a structured review, and post it back to GitHub—all inside a secure Lambda function. No custom prompt‑hacking required, just clean schema‑driven calls.",
-    "angle": "Most engineers treat AI reviewers as a black‑box shortcut; this post shows how function calling makes the process transparent, testable, and safe enough for production code‑review pipelines.",
-    "gotchaToReveal": "OpenAI may return the function call in the 'function_call' field as a JSON string instead of an object; you must detect and safely parse it, otherwise your Lambda will crash on unexpected payloads."
-  },
-  {
     "date": "2026-08-29",
     "title": "Claude Function Calling with Lambda Function URLs: Building a Secure, Zero‑Config AI Endpoint",
     "service": "Lambda",
@@ -1348,5 +1333,20 @@
     "hook": "Imagine your CI pipeline not only compiles code but also writes back smart, context‑aware review comments—without a human ever opening a PR. By wiring Claude into CodeBuild you get AI‑driven feedback that can fail builds on risky changes. This post shows you how to turn that vision into a daily workflow you can run today.",
     "angle": "AI code review feels like a novelty, but the real value lies in making LLM feedback deterministic enough for automated pipelines, and handling the model’s context limits gracefully.",
     "gotchaToReveal": "Claude will silently truncate over‑length diffs, so you must implement explicit chunking and re‑assembly, otherwise the model may miss critical changes."
+  },
+  {
+    "date": "2026-12-30",
+    "title": "How to Build an MCP Tool Registry with DynamoDB and Lambda, Explained Simply",
+    "service": "DynamoDB",
+    "url": "https://dev.to/dineshgowtham/how-to-build-an-mcp-tool-registry-with-dynamodb-and-lambda-explained-simply-2bc2",
+    "tags": [
+      "mcp",
+      "dynamodb",
+      "lambda",
+      "nodejs"
+    ],
+    "hook": "Imagine dozens of Claude‑powered agents needing to call the same set of internal tools without each developer writing a separate store. By exposing those tools through the Model Context Protocol you get a universal contract that any MCP‑compatible model can understand. This post shows you how to make that contract durable and serverless using DynamoDB and a Lambda front‑end.",
+    "angle": "Most MCP examples use an in‑memory map that vanishes on redeploy; persisting the registry in DynamoDB unlocks multi‑agent sharing and zero‑downtime updates.",
+    "gotchaToReveal": "DynamoDB’s default eventual consistency can return stale tool definitions immediately after a write, causing Claude to call an outdated version; the fix is to request strongly consistent reads or add a short retry loop."
   }
 ]
