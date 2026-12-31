@@ -1,20 +1,5 @@
 [
   {
-    "date": "2026-08-29",
-    "title": "Claude Function Calling with Lambda Function URLs: Building a Secure, Zero‑Config AI Endpoint",
-    "service": "Lambda",
-    "url": "https://dev.to/dineshgowtham/claude-function-calling-with-lambda-function-urls-building-a-secure-zero-config-ai-endpoint-28c7",
-    "tags": [
-      "payments",
-      "ai",
-      "lambda",
-      "nodejs"
-    ],
-    "hook": "When you need a fast LLM endpoint, the first instinct is to spin up API Gateway—but Lambda Function URLs let you skip that extra hop entirely. Pair them with Claude’s function‑calling feature and you get a self‑contained AI service that’s ready in minutes. Yet most engineers still cling to the old, noisy stack.",
-    "angle": "The common belief that API Gateway is required for serverless APIs is outdated; Lambda Function URLs provide a simpler, more secure path for Claude‑powered services.",
-    "gotchaToReveal": "Lambda Function URLs enforce a default 6 KB payload limit; forgetting to raise the MaximumPayloadSize when Claude returns large tool calls causes silent truncation errors."
-  },
-  {
     "date": "2026-08-31",
     "title": "CloudWatch EMF Explained Simply: How to Emit Zero‑Overhead Custom Metrics from Your AI Node.js Service",
     "service": "CloudWatch",
@@ -1348,5 +1333,20 @@
     "hook": "Imagine dozens of Claude‑powered agents needing to call the same set of internal tools without each developer writing a separate store. By exposing those tools through the Model Context Protocol you get a universal contract that any MCP‑compatible model can understand. This post shows you how to make that contract durable and serverless using DynamoDB and a Lambda front‑end.",
     "angle": "Most MCP examples use an in‑memory map that vanishes on redeploy; persisting the registry in DynamoDB unlocks multi‑agent sharing and zero‑downtime updates.",
     "gotchaToReveal": "DynamoDB’s default eventual consistency can return stale tool definitions immediately after a write, causing Claude to call an outdated version; the fix is to request strongly consistent reads or add a short retry loop."
+  },
+  {
+    "date": "2026-12-31",
+    "title": "Prompt Caching with Claude on Bedrock: How Reusing Stable Context Halves Latency",
+    "service": "Bedrock",
+    "url": "https://dev.to/dineshgowtham/prompt-caching-with-claude-on-bedrock-how-reusing-stable-context-halves-latency-45jc",
+    "tags": [
+      "claude",
+      "promptcaching",
+      "bedrock",
+      "nodejs"
+    ],
+    "hook": "You’ve probably hit the 100k‑token ceiling or watched your Claude calls stall on the same long prompt. What if you could send that massive context once and reuse it forever? Bedrock’s prompt‑caching feature lets you do exactly that, and the speed gain is dramatic.",
+    "angle": "Most developers treat Claude’s prompt caching as a cost trick, overlooking its impact on latency, token limits, and real‑time UX.",
+    "gotchaToReveal": "The caching ID expires after 10 minutes and must be identical across calls; mismatched IDs silently fall back to full prompt transmission, killing performance."
   }
 ]
