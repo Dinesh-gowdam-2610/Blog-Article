@@ -1,21 +1,6 @@
 [
   {
     "date": "2026-08-31",
-    "title": "CloudWatch EMF Explained Simply: How to Emit Zero‑Overhead Custom Metrics from Your AI Node.js Service",
-    "service": "CloudWatch",
-    "url": "https://dev.to/dineshgowtham/cloudwatch-emf-explained-simply-how-to-emit-zero-overhead-custom-metrics-from-your-ai-nodejs-234g",
-    "tags": [
-      "cloudwatch",
-      "nodejs",
-      "ai",
-      "observability"
-    ],
-    "hook": "Most engineers reach for the CloudWatch Metrics API and end up writing extra SDK calls that add latency and cost. Embedded Metrics Format (EMF) lets you ship rich, query‑able metrics by just writing specially‑formatted JSON logs. Learn how to turn your AI inference code into a self‑monitoring powerhouse with no extra overhead.",
-    "angle": "The hidden power of EMF is that you don’t need a separate metrics pipeline – a single log line can become a full‑featured metric, something most AI teams overlook when they focus on raw logs alone.",
-    "gotchaToReveal": "If the log group isn’t configured with the correct subscription filter or you omit the required @aws namespace fields, CloudWatch silently drops the EMF data, leaving you with empty metrics despite correctly formatted logs."
-  },
-  {
-    "date": "2026-08-31",
     "title": "Tracing AI Agent Workflows with AWS X‑Ray: A Step‑By‑Step Guide for Node.js",
     "service": "XRay",
     "url": "https://dev.to/dineshgowtham/tracing-ai-agent-workflows-with-aws-x-ray-a-step-by-step-guide-for-nodejs-3k24",
@@ -1348,5 +1333,20 @@
     "hook": "You’ve probably hit the 100k‑token ceiling or watched your Claude calls stall on the same long prompt. What if you could send that massive context once and reuse it forever? Bedrock’s prompt‑caching feature lets you do exactly that, and the speed gain is dramatic.",
     "angle": "Most developers treat Claude’s prompt caching as a cost trick, overlooking its impact on latency, token limits, and real‑time UX.",
     "gotchaToReveal": "The caching ID expires after 10 minutes and must be identical across calls; mismatched IDs silently fall back to full prompt transmission, killing performance."
+  },
+  {
+    "date": "2027-01-01",
+    "title": "ECS Fargate Spot Resilience: Building a Claude‑Powered Code Review Service with Blue/Green Deploys, Explained Simply",
+    "service": "ecs",
+    "url": "https://dev.to/dineshgowtham/ecs-fargate-spot-resilience-building-a-claude-powered-code-review-service-with-bluegreen-deploys-4p4c",
+    "tags": [
+      "ecs",
+      "codedeploy",
+      "claude",
+      "nodejs"
+    ],
+    "hook": "Spot instances are cheap, but AI workloads like Claude often choke on sudden interruptions. In this guide we show how to keep a Claude‑powered code review service alive on ECS Fargate Spot using Service Connect and CodeDeploy blue/green, all with a few lines of Node.js.",
+    "angle": "Most teams avoid Spot for LLM inference, assuming unreliability outweighs cost. We'll prove that with the right retry loop and deployment strategy, Spot can power production‑grade AI services.",
+    "gotchaToReveal": "ECS only emits task‑interruption events to CloudWatch Events; you must enable the 'ecs.task.interruption' rule and attach a listener, otherwise your retry code never sees the signal."
   }
 ]
